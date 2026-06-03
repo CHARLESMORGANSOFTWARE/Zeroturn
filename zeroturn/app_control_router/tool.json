@@ -1,0 +1,10 @@
+{
+  "created_with": "scripts/tool_lab.py",
+  "description": "Cross-platform app-control router with macOS, Windows, and Linux providers plus pre-airgap readiness verification for ZeroTurn local actions",
+  "display_name": "App Control Router",
+  "entrypoint": "run.py",
+  "name": "app-control-router",
+  "path": "tools/app-control-router",
+  "runtime": "python",
+  "smoke_test": "tests/test_smoke.py"
+}

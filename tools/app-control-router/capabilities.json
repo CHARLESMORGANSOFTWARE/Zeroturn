@@ -1,0 +1,90 @@
+{
+  "capabilities": {
+    "airgap.verify": {
+      "description": "Run the OS-specific pre-airgap app-control readiness gate: preflight, installed-app routing, safe app open, local browser open, file creation, screenshot capture, note creation, spreadsheet creation, and email dry-run.",
+      "required": [],
+      "side_effect": "opens safe local apps and writes a report/artifacts unless --dry-run is used"
+    },
+    "apps.list": {
+      "description": "List installed desktop applications visible to the platform provider.",
+      "required": [],
+      "side_effect": "read-only"
+    },
+    "apps.verify": {
+      "description": "Verify app.open routing for installed desktop applications; defaults to non-launching dry verification.",
+      "required": [],
+      "side_effect": "read-only unless provider launch mode is added later"
+    },
+    "app.open": {
+      "description": "Open or activate a local desktop application.",
+      "required": ["app"],
+      "side_effect": "opens local app"
+    },
+    "browser.open": {
+      "description": "Open a URL in the platform default browser or named browser.",
+      "required": ["url"],
+      "side_effect": "opens browser window or tab"
+    },
+    "email.send": {
+      "description": "Send or draft an email through a deterministic local provider.",
+      "required": ["to", "subject", "body"],
+      "side_effect": "external email send or local draft"
+    },
+    "notes.create": {
+      "description": "Create a note through the local notes app when possible, with Markdown artifact fallback.",
+      "required": ["title", "body"],
+      "side_effect": "creates note or local Markdown artifact"
+    },
+    "spreadsheet.create": {
+      "description": "Create a spreadsheet through the local spreadsheet app when possible, with CSV artifact fallback.",
+      "required": ["title", "body"],
+      "side_effect": "creates spreadsheet or local CSV artifact"
+    },
+    "file.create": {
+      "description": "Create a local text file artifact.",
+      "required": ["path", "body"],
+      "side_effect": "writes local file"
+    },
+    "screenshot.capture": {
+      "description": "Capture the current desktop when the platform grants screen access.",
+      "required": ["path"],
+      "side_effect": "writes screenshot file"
+    },
+    "dialog.click": {
+      "description": "Click an allowlisted visible dialog button when the platform grants UI automation.",
+      "required": [],
+      "side_effect": "clicks a local UI button"
+    }
+  },
+  "providers": {
+    "macos": {
+      "primary_surfaces": ["open", "screencapture", "cliclick", "optional desktop helpers"],
+      "notes": "Uses macOS open directly for app/browser opening and local artifact fallbacks when deeper automation is unavailable."
+    },
+    "windows": {
+      "primary_surfaces": ["PowerShell", "Outlook COM when available", "start", "local artifacts"],
+      "notes": "Requires a user desktop session for GUI work; services in Session 0 cannot guarantee app control."
+    },
+    "linux": {
+      "primary_surfaces": ["xdg-open", "gio", "libreoffice", "AT-SPI/screenshot tools when available", "local artifacts"],
+      "notes": "GUI control depends on active X11/Wayland session permissions; native files are preferred."
+    }
+  },
+  "status_values": {
+    "succeeded": ["ok", "opened", "sent", "created", "captured", "clicked"],
+    "partial": ["queued", "drafted"],
+    "blocked": ["blocked", "unsupported"],
+    "failed": ["failed"]
+  },
+  "confirmation_contract": {
+    "description": "Every provider action result includes a confirmation object when routed through run.py.",
+    "fields": ["status", "verified", "method", "confidence", "evidence", "note"],
+    "confidence_values": ["high", "medium", "low"],
+    "examples": {
+      "email.send": "Sent mailbox subject search, Outbox/Drafts subject search, or fallback artifact existence.",
+      "file.create": "Filesystem existence check for target_path.",
+      "app.open": "OS open command accepted the launch handoff."
+    }
+  },
+  "version": 1
+}

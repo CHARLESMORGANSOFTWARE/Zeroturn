@@ -1,0 +1,33 @@
+[
+  {
+    "id": "browser_open_safari",
+    "text": "open https://example.com in Safari",
+    "expected_action": "browser-open",
+    "expected_handled": true
+  },
+  {
+    "id": "browser_open_default",
+    "text": "visit https://example.com",
+    "expected_action": "browser-open",
+    "expected_handled": true
+  },
+  {
+    "id": "file_create_markdown",
+    "text": "create file report.md with body hello",
+    "expected_action": "file-create",
+    "expected_handled": true
+  },
+  {
+    "id": "file_create_json_empty",
+    "text": "make blank file payload.json",
+    "expected_action": "file-create",
+    "expected_handled": true
+  },
+  {
+    "id": "ambiguous_request",
+    "text": "help me think through a release plan",
+    "expected_action": "",
+    "expected_handled": false
+  }
+]
+

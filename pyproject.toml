@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeroturn"
+version = "0.1.0"
+description = "Deterministic fast paths for local agent actions."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "ZeroTurn contributors" }]
+dependencies = []
+license = { file = "LICENSE" }
+keywords = ["agents", "automation", "codex", "local-tools", "router"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.scripts]
+zeroturn = "zeroturn.cli:main"
+zeroturn-mcp = "zeroturn.mcp_server:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["zeroturn*"]
+
+[tool.setuptools.package-data]
+"zeroturn.app_control_router" = ["*.json"]
+"zeroturn" = ["benchmark_cases.json", "py.typed"]

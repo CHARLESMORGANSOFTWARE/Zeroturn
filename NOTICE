@@ -1,0 +1,5 @@
+ZeroTurn
+Copyright (c) 2026 ZeroTurn contributors
+
+ZeroTurn packages deterministic local-agent fast paths and a bundled
+app-control router for explicit, parameter-complete local actions.
